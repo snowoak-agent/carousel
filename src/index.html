@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!--LICENSES-->
+<html lang="zh-Hant" data-theme="day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2f7fcf"><title>旋轉木馬</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;background:#8cc9ee;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none}
+:root{--ink:#4a2027;--panel:rgba(255,249,236,.90);--line:rgba(178,130,50,.55);--on:#a92c3e;--onink:#fff8e8;--title:#fffaf0;--sh:rgba(28,60,110,.45)}
+[data-theme=night]{--ink:#f3e6cb;--panel:rgba(22,26,66,.84);--line:rgba(226,176,92,.55);--on:#e2b05c;--onink:#2a1a35;--sh:rgba(4,6,30,.7)}
+[data-theme=winter]{--ink:#2b3d5e;--panel:rgba(248,250,255,.90);--line:rgba(120,146,190,.55);--on:#2f5f8f;--onink:#fff;--sh:rgba(50,70,120,.5)}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;opacity:0;transition:opacity .9s;touch-action:none}canvas.g{cursor:grabbing}.on canvas{opacity:1}
+body{font-family:"Noto Serif TC","Songti TC","PMingLiU","Noto Serif CJK TC",serif;color:var(--ink)}
+h1{position:fixed;top:calc(20px + env(safe-area-inset-top));left:0;right:0;margin:0;text-align:center;font-size:clamp(26px,7.4vw,38px);font-weight:700;letter-spacing:.22em;text-indent:.22em;color:var(--title);text-shadow:0 1px 2px var(--sh),0 3px 18px var(--sh);pointer-events:none}
+.bar{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;width:min(392px,calc(100vw - 28px))}
+.row{display:flex;gap:10px;justify-content:center;width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+.seg{display:flex;width:100%;padding:5px;border-radius:18px;background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 24px rgba(10,16,50,.20);transition:background .8s,border-color .8s}
+.seg button{flex:1;height:52px;border-radius:13px;font-size:17px;font-weight:600;letter-spacing:.1em;display:flex;gap:7px;align-items:center;justify-content:center;transition:background .35s,color .35s}
+.seg button[aria-pressed=true]{background:var(--on);color:var(--onink)}
+.pill{height:44px;padding:0 16px;border-radius:22px;background:var(--panel);border:1px solid var(--line);font-size:15px;font-weight:600;letter-spacing:.06em;white-space:nowrap;flex:none;display:flex;align-items:center;gap:7px;transition:background .8s,border-color .8s}
+.pill[aria-pressed=true]{background:var(--on);color:var(--onink)}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button:disabled{cursor:default;opacity:.6}
+button:focus-visible{outline:3px solid #e2b05c;outline-offset:2px}
+#hint{font-size:14px;letter-spacing:.08em;color:var(--title);text-shadow:0 1px 3px var(--sh),0 0 12px var(--sh);transition:opacity .8s;pointer-events:none}#hint.off{opacity:0}
+#ld{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;font-size:16px;letter-spacing:.1em;color:#fffaf0;text-shadow:0 1px 3px var(--sh);transition:opacity .5s;pointer-events:none}#ld i{width:38px;height:38px;border-radius:50%;border:3px solid rgba(255,250,240,.4);border-top-color:#fffaf0;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(1turn)}}.on #ld{opacity:0}
+.ms{display:none}@media (hover:hover) and (pointer:fine){.tc{display:none}.ms{display:inline}}
+#no{display:none;position:fixed;inset:0;place-content:center;text-align:center;font-size:18px;padding:30px;color:#4a2027}
+@media (min-aspect-ratio:1/1){h1{text-align:left;left:28px;text-indent:0}}
+@media (max-height:480px){h1{left:24px;font-size:24px}.bar{flex-direction:row;width:auto}.seg{width:330px}.row{width:auto}#hint{display:none}.seg button{height:44px}}
+</style></head><body>
+<canvas id="c" aria-label="會轉動的 3D 旋轉木馬,拖曳可以改變角度"></canvas><div id="ld"><i></i>木馬準備中…</div><h1>旋轉木馬</h1>
+<div class="bar"><div id="hint">拖曳轉動 · <span class="tc">兩指</span><span class="ms">滾輪</span>拉近</div>
+<div class="row"><button disabled class="pill" id="ride" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 20c0-6 1-9 4-11l1-5 3 3c4 1 6 4 6 7l-3 1.500-3-1.500c-1 2-1 4 1 6M14 9.500v.1"/></svg><span>騎上去</span></button><button disabled class="pill" id="snd" aria-pressed="false" aria-label="播放音樂"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/></svg>音樂</button></div>
+<div class="seg" role="group" aria-label="切換景色"><button disabled data-s="day" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></svg>白天</button><button disabled data-s="night" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500Z"/></svg>夜晚</button><button disabled data-s="winter" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3v18M4.200 7.500l15.600 9M4.200 16.500l15.600-9M9.500 4.500 12 7l2.500-2.500M9.500 19.500 12 17l2.500 2.500"/></svg>冬天</button></div></div>
+<div id="no">這裡看不到 3D 畫面。請改用手機或電腦的瀏覽器打開。</div>
+<noscript><style>#ld,.bar{display:none}#no{display:grid}</style></noscript>
+<script>/*JS*/</script></body></html>
